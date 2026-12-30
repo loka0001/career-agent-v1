@@ -57,9 +57,11 @@ jobs:
         env:
           VERIFY_POSTGRES_URL: postgresql://commerce:commerce_test@localhost:5432/commerce_test
         run: |
+          # The client must match the PostgreSQL 17 server, so use the official apt repository.
           sudo apt-get update
+          sudo apt-get install --yes postgresql-common
+          sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y
           sudo apt-get install --yes postgresql-client-17
-          # The runner also ships an older client, and the wrapper on PATH picks it.
           export PATH="/usr/lib/postgresql/17/bin:$PATH"
           uv run python scripts/verify_backup_restore.py
 
