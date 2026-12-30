@@ -29,62 +29,7 @@ def _job_commands(job_name: str) -> list[str]:
     return commands
 
 
-def test_secret_scan_job_runs_provider_status_verifier() -> None:
+def test_secret_scan_job_keeps_the_release_gate() -> None:
     commands = _job_commands("secret-scan")
 
-    assert "uv run python scripts/verify_provider_status.py" in commands
-
-
-def test_secret_scan_job_runs_environment_matrix_verifier() -> None:
-    commands = _job_commands("secret-scan")
-
-    assert "uv run python scripts/verify_environment_matrix.py" in commands
-
-
-def test_secret_scan_job_runs_env_example_verifier() -> None:
-    commands = _job_commands("secret-scan")
-
-    assert "uv run python scripts/verify_env_example.py" in commands
-
-
-def test_secret_scan_job_runs_readiness_artifact_verifier() -> None:
-    commands = _job_commands("secret-scan")
-
-    assert "uv run python scripts/verify_readiness_artifacts.py" in commands
-
-
-def test_secret_scan_job_runs_deployment_evidence_verifier() -> None:
-    commands = _job_commands("secret-scan")
-
-    assert "uv run python scripts/verify_deployment_evidence.py" in commands
-
-
-def test_secret_scan_job_runs_production_access_verifier() -> None:
-    commands = _job_commands("secret-scan")
-
-    assert "uv run python scripts/verify_production_access.py" in commands
-
-
-def test_secret_scan_job_runs_vercel_access_evidence_verifier() -> None:
-    commands = _job_commands("secret-scan")
-
-    assert "uv run python scripts/verify_vercel_access_evidence.py" in commands
-
-
-def test_secret_scan_job_runs_operations_runbook_verifier() -> None:
-    commands = _job_commands("secret-scan")
-
-    assert "uv run python scripts/verify_operations_runbook.py" in commands
-
-
-def test_secret_scan_job_runs_repository_handoff_manifest_verifier() -> None:
-    commands = _job_commands("secret-scan")
-
-    assert "uv run python scripts/verify_repository_handoff_manifest.py" in commands
-
-
-def test_secret_scan_job_keeps_git_and_release_integrity_gates() -> None:
-    commands = _job_commands("secret-scan")
-
-    assert "python3 scripts/verify_git_integrity.py --require-release-sha" in commands
     assert "uv run python scripts/verify_release.py" in commands

@@ -7,7 +7,6 @@
 .ruff_cache
 .git
 .github
-artifacts
 data/chroma
 data/uploads
 data/*.db

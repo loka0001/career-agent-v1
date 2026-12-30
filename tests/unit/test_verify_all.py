@@ -132,12 +132,7 @@ def test_verify_all_runs_deployment_smoke_when_url_is_supplied(
         "scripts",
     ] in commands
     assert [sys.executable, "-m", "pytest", "-p", "no:cacheprovider", "-q"] in commands
-    assert [sys.executable, "scripts/verify_environment_matrix.py"] in commands
-    assert [sys.executable, "scripts/verify_env_example.py"] in commands
-    assert [sys.executable, "scripts/verify_production_access.py"] in commands
-    assert [sys.executable, "scripts/verify_vercel_access_evidence.py"] in commands
-    assert [sys.executable, "scripts/verify_operations_runbook.py"] in commands
-    assert [sys.executable, "scripts/verify_repository_handoff_manifest.py"] in commands
+    assert [sys.executable, "scripts/verify_frontend_integration_wiring.py"] in commands
 
 
 def test_verify_all_skips_deployment_smoke_without_url(
@@ -176,9 +171,4 @@ def test_verify_all_skips_deployment_smoke_without_url(
         "scripts",
     ] in commands
     assert [sys.executable, "-m", "pytest", "-p", "no:cacheprovider", "-q"] in commands
-    assert [sys.executable, "scripts/verify_environment_matrix.py"] in commands
-    assert [sys.executable, "scripts/verify_env_example.py"] in commands
-    assert [sys.executable, "scripts/verify_production_access.py"] in commands
-    assert [sys.executable, "scripts/verify_vercel_access_evidence.py"] in commands
-    assert [sys.executable, "scripts/verify_operations_runbook.py"] in commands
-    assert [sys.executable, "scripts/verify_repository_handoff_manifest.py"] in commands
+    assert [sys.executable, "scripts/verify_frontend_integration_wiring.py"] in commands

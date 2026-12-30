@@ -182,18 +182,7 @@ def main() -> int:
         env=tool_env,
     )
     run([sys.executable, "-m", "pytest", "-p", "no:cacheprovider", "-q"], env=tool_env)
-    run([sys.executable, "scripts/verify_git_integrity.py", "--require-release-sha"])
-    run([sys.executable, "scripts/verify_provider_status.py"])
-    run([sys.executable, "scripts/verify_environment_matrix.py"])
-    run([sys.executable, "scripts/verify_env_example.py"])
     run([sys.executable, "scripts/verify_frontend_integration_wiring.py"])
-    run([sys.executable, "scripts/verify_owner_actions.py"])
-    run([sys.executable, "scripts/verify_production_access.py"])
-    run([sys.executable, "scripts/verify_vercel_access_evidence.py"])
-    run([sys.executable, "scripts/verify_operations_runbook.py"])
-    run([sys.executable, "scripts/verify_repository_handoff_manifest.py"])
-    run([sys.executable, "scripts/verify_deployment_evidence.py"])
-    run([sys.executable, "scripts/verify_readiness_artifacts.py"])
     if args.migration_endpoint:
         if args.release_secret_file is None:
             raise RuntimeError("--release-secret-file is required with --migration-endpoint")

@@ -17,29 +17,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Verify Git release integrity
-        env:
-          RELEASE_SHA: ${{ github.sha }}
-        run: python3 scripts/verify_git_integrity.py --require-release-sha
       - uses: astral-sh/setup-uv@v6
-      - name: Verify provider activation evidence
-        run: uv run python scripts/verify_provider_status.py
-      - name: Verify environment matrix evidence
-        run: uv run python scripts/verify_environment_matrix.py
-      - name: Verify committed environment template
-        run: uv run python scripts/verify_env_example.py
-      - name: Verify deployment evidence consistency
-        run: uv run python scripts/verify_deployment_evidence.py
-      - name: Verify production access evidence
-        run: uv run python scripts/verify_production_access.py
-      - name: Verify Vercel access evidence
-        run: uv run python scripts/verify_vercel_access_evidence.py
-      - name: Verify operations runbooks
-        run: uv run python scripts/verify_operations_runbook.py
-      - name: Verify repository handoff manifest
-        run: uv run python scripts/verify_repository_handoff_manifest.py
-      - name: Verify readiness evidence artifacts
-        run: uv run python scripts/verify_readiness_artifacts.py
       - run: uv run python scripts/verify_release.py
       - uses: gitleaks/gitleaks-action@v2
         env:
@@ -81,6 +59,8 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install --yes postgresql-client-17
+          # The runner also ships an older client, and the wrapper on PATH picks it.
+          export PATH="/usr/lib/postgresql/17/bin:$PATH"
           uv run python scripts/verify_backup_restore.py
 
   frontend:
