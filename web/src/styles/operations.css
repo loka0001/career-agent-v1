@@ -1438,3 +1438,19 @@ legend {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Long session details (user agents, addresses) must wrap on narrow screens. */
+.settings-section-card:has(.session-list),
+.session-list,
+.session-list .key-row,
+.session-list .grow {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 640px) {
+  .settings-section-card:has(.session-list) .panel-head,
+  .session-list .key-row {
+    flex-wrap: wrap;
+  }
+}

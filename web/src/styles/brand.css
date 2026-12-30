@@ -1,14 +1,14 @@
-/* ThemeForest Furns customization layer for the web product experience. */
+/* Brand colours and landing page layout. */
 :root,
 :root[data-theme="dark"] {
-  --furns-primary: #ff7004;
-  --furns-primary-dark: #d85d00;
-  --furns-green: #007a58;
-  --furns-ink: #212121;
-  --furns-text: #474747;
-  --furns-paper: #ffffff;
-  --furns-soft: #f5f5f5;
-  --furns-line: #ebebeb;
+  --brand-primary: #ff7004;
+  --brand-primary-dark: #d85d00;
+  --brand-green: #007a58;
+  --brand-ink: #212121;
+  --brand-text: #474747;
+  --brand-paper: #ffffff;
+  --brand-soft: #f5f5f5;
+  --brand-line: #ebebeb;
   --color-bg-base: #0f1110;
   --color-bg-elevated: #171916;
   --color-surface-glass-1: rgba(255, 255, 255, 0.07);
@@ -16,10 +16,10 @@
   --color-surface-glass-3: rgba(255, 255, 255, 0.16);
   --color-border-glass: rgba(255, 255, 255, 0.13);
   --color-border-glass-strong: rgba(255, 112, 4, 0.38);
-  --color-accent-blue: var(--furns-primary);
+  --color-accent-blue: var(--brand-primary);
   --color-accent-blue-hover: #ff8a2d;
-  --color-accent-blue-active: var(--furns-primary-dark);
-  --color-accent-violet: var(--furns-green);
+  --color-accent-blue-active: var(--brand-primary-dark);
+  --color-accent-violet: var(--brand-green);
   --color-accent-magenta: #b88752;
   --gradient-primary: linear-gradient(135deg, #ff7004 0%, #007a58 100%);
   --gradient-ai: linear-gradient(135deg, #ff7004 0%, #b88752 48%, #007a58 100%);
@@ -44,10 +44,10 @@
   --color-text-primary: #212121;
   --color-text-secondary: #56514c;
   --color-text-tertiary: #8b837a;
-  --color-accent-blue: var(--furns-primary);
+  --color-accent-blue: var(--brand-primary);
   --color-accent-blue-hover: #ff8a2d;
-  --color-accent-blue-active: var(--furns-primary-dark);
-  --color-accent-violet: var(--furns-green);
+  --color-accent-blue-active: var(--brand-primary-dark);
+  --color-accent-violet: var(--brand-green);
   --color-accent-magenta: #a8733c;
   --gradient-primary: linear-gradient(135deg, #ff7004 0%, #007a58 100%);
   --gradient-ai: linear-gradient(135deg, #ff7004 0%, #a8733c 48%, #007a58 100%);
@@ -60,7 +60,7 @@ body {
   background:
     linear-gradient(
       180deg,
-      color-mix(in srgb, var(--canvas) 92%, var(--furns-primary) 8%),
+      color-mix(in srgb, var(--canvas) 92%, var(--brand-primary) 8%),
       var(--canvas) 34rem
     ),
     var(--canvas);
@@ -89,12 +89,12 @@ body {
 }
 
 .button--primary {
-  background: var(--furns-primary);
+  background: var(--brand-primary);
   box-shadow: 0 12px 26px rgba(255, 112, 4, 0.28);
 }
 
 .button--primary:hover:not(:disabled) {
-  background: var(--furns-primary-dark);
+  background: var(--brand-primary-dark);
   box-shadow: 0 16px 32px rgba(255, 112, 4, 0.32);
 }
 
@@ -106,7 +106,7 @@ body {
 }
 
 .eyebrow {
-  color: var(--furns-primary);
+  color: var(--brand-primary);
   letter-spacing: 0.08em;
 }
 
@@ -114,12 +114,12 @@ body {
 .stat-icon,
 .preview-icon {
   border-radius: 5px;
-  background: var(--furns-primary);
+  background: var(--brand-primary);
   box-shadow: 0 10px 22px rgba(255, 112, 4, 0.24);
 }
 
 .brand-copy small {
-  color: var(--furns-green);
+  color: var(--brand-green);
 }
 
 .landing {
@@ -130,9 +130,7 @@ body {
       rgba(247, 244, 239, 0.96),
       rgba(247, 244, 239, 0.82) 50%,
       rgba(247, 244, 239, 0.92)
-    ),
-    url("/themeforest/furns/images/slider-image/slider-2-1.jpg") center top /
-      cover no-repeat;
+    );
 }
 
 :root[data-theme="dark"] .landing {
@@ -142,9 +140,7 @@ body {
       rgba(15, 17, 16, 0.9),
       rgba(15, 17, 16, 0.76) 50%,
       rgba(15, 17, 16, 0.9)
-    ),
-    url("/themeforest/furns/images/slider-image/slider-2-1.jpg") center top /
-      cover no-repeat;
+    );
 }
 
 .landing-nav {
@@ -179,7 +175,7 @@ body {
 }
 
 .landing-hero__copy h1 span {
-  color: var(--furns-primary);
+  color: var(--brand-primary);
 }
 
 .landing-hero__copy .lead {
@@ -197,31 +193,15 @@ body {
       180deg,
       rgba(255, 255, 255, 0.92),
       rgba(255, 255, 255, 0.82)
-    ),
-    url("/themeforest/furns/images/slider-image/slider-2.png") right bottom /
-      48% auto no-repeat;
+    );
   color: #212121;
   border-color: rgba(255, 112, 4, 0.26);
   min-height: 28rem;
 }
 
-.workflow-preview::before {
-  content: "";
-  position: absolute;
-  inset: auto 1rem 1rem auto;
-  width: min(46%, 15rem);
-  aspect-ratio: 1;
-  background: url("/themeforest/furns/images/slider-image/slider-1.png")
-    center / contain no-repeat;
-  opacity: 0.95;
-  pointer-events: none;
-}
-
 :root[data-theme="dark"] .workflow-preview {
   background:
-    linear-gradient(180deg, rgba(23, 25, 22, 0.9), rgba(23, 25, 22, 0.8)),
-    url("/themeforest/furns/images/slider-image/slider-2.png") right bottom /
-      48% auto no-repeat;
+    linear-gradient(180deg, rgba(23, 25, 22, 0.9), rgba(23, 25, 22, 0.8));
   color: var(--ink);
 }
 
@@ -248,7 +228,7 @@ body {
 .status-dot--ready,
 .status-dot--action,
 .status-dot--success {
-  color: var(--furns-green);
+  color: var(--brand-green);
 }
 
 .landing-section {
@@ -271,7 +251,7 @@ body {
   border-radius: 8px;
   border-color: color-mix(
     in srgb,
-    var(--furns-primary) 16%,
+    var(--brand-primary) 16%,
     var(--glass-border)
   );
 }
@@ -292,7 +272,7 @@ body {
 .sidebar {
   background: linear-gradient(
     180deg,
-    color-mix(in srgb, var(--canvas-2) 88%, var(--furns-green) 12%),
+    color-mix(in srgb, var(--canvas-2) 88%, var(--brand-green) 12%),
     var(--canvas-2)
   );
 }
@@ -313,7 +293,7 @@ body {
 .page-heading {
   padding-block-end: 1rem;
   border-bottom: 1px solid
-    color-mix(in srgb, var(--furns-primary) 18%, var(--glass-border));
+    color-mix(in srgb, var(--brand-primary) 18%, var(--glass-border));
 }
 
 .filter-bar,
@@ -324,7 +304,7 @@ body {
   background: var(--glass);
   border-color: color-mix(
     in srgb,
-    var(--furns-primary) 14%,
+    var(--brand-primary) 14%,
     var(--glass-border)
   );
 }
@@ -373,4 +353,17 @@ body {
   .landing-hero__copy h1 {
     max-width: 100%;
   }
+}
+
+/* Icons sit on a solid brand tile, so they need a white foreground. */
+.preview-icon,
+.stat-icon,
+:root[data-theme] .stat-icon {
+  color: #ffffff;
+}
+
+/* The base row colour is for the dark theme and reads as disabled on light. */
+:root[data-theme="light"] .conversation-row:not(.active) {
+  background: #ffffff;
+  border-color: var(--brand-line);
 }
