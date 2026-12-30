@@ -3,7 +3,7 @@
 Last verified: 2026-09-01
 
 Use [`DEMO_SCRIPT.md`](DEMO_SCRIPT.md) for the current isolated local demonstration. Its bootstrap
-commands are the same commands proven by `.agents/skills/commerce-clean-bootstrap/SKILL.md`.
+commands are the same commands proven by the README setup steps.
 
 The required evidence sequence is:
 

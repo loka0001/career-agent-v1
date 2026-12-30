@@ -111,19 +111,3 @@ no production DSN is currently present in the Vercel environment-variable listin
 Production startup readiness warnings now include missing `SENTRY_DSN`, `OPERATOR_EMAILS`, and
 `RELEASE_SHA`, so a production process can surface missing alert delivery, operator access, and
 release attribution without logging secret values.
-
-## Evidence Gate
-
-Run `python scripts/verify_provider_status.py` before release handoff. The verifier checks
-`artifacts/agent/provider-status.json` for the approved status vocabulary, required provider
-records, required fields, timestamp syntax, environment-key names without values, and
-secret-looking strings. It does not prove external activation; live provider status still requires
-the credentialed acceptance tests listed above.
-
-Run `python scripts/verify_environment_matrix.py` after provider or environment-name changes. It
-checks `artifacts/production-readiness/environment-matrix.md` against the provider-required key
-names and rejects secret-looking values or accidental `KEY=value` entries.
-
-Run `python scripts/verify_env_example.py` after adding or renaming provider environment keys. It
-keeps `.env.example` aligned with provider-status and critical runtime names while requiring
-sensitive template values to stay blank.

@@ -58,9 +58,9 @@ Useful specialist references include:
 - `README.md` and `ARCHITECTURE.md` for the maintained project summary.
 - `design.md` and `docs/ui/` for design implementation details.
 - `docs/adr/` for architecture decision records.
-- `PRODUCTION_ACTIVATION.md`, `PRODUCTION_READINESS.md`, and `OPERATIONS_RUNBOOK.md` for
+- `PRODUCTION_ACTIVATION.md`, and `OPERATIONS_RUNBOOK.md` for
   production activation and operations.
-- `PRIVACY_AND_RETENTION.md`, `SECURITY_INCIDENT.md`, and `BACKUP_RESTORE.md` for governance.
+- `PRIVACY_AND_RETENTION.md`, and `BACKUP_RESTORE.md` for governance.
 
 ## Repository scale
 

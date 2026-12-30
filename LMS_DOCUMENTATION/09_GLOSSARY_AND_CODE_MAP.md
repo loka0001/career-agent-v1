@@ -96,12 +96,10 @@
 | `BACKUP_RESTORE.md`                             | Backup/restore contract                             |
 | `PRIVACY_AND_RETENTION.md`                      | Data lifecycle policy                               |
 | `PRODUCTION_ACTIVATION.md`                      | Provider and infrastructure activation              |
-| `PRODUCTION_READINESS.md`                       | Honest launch checklist                             |
 | `.github/workflows/`                            | CI gates                                            |
 | `.pre-commit-config.yaml`                       | Local Gitleaks protection                           |
 | `scripts/verify_all.py`                         | Full verification orchestrator                      |
 | `scripts/verify_release.py`                     | Release-source safety scanner                       |
-| `scripts/verify_repository_handoff_manifest.py` | Deterministic source/document handoff hashes        |
 
 ## Suggested learning questions
 
